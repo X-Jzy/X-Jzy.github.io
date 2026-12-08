@@ -19,18 +19,18 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-barber-shop.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
 
-<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":390,"width_dual_column":340,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"foundation","dark":"foundation"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"valine","storage":true,"lazyload":false,"nav":{"valine":{"order":-1}},"activeClass":"valine"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+<script class="next-config" data-name="main" type="application/json">{"hostname":"x-jzy.github.io","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":390,"width_dual_column":340,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"foundation","dark":"foundation"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"valine","storage":true,"lazyload":false,"nav":{"valine":{"order":-1}},"activeClass":"valine"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
 
     <meta name="description" content="Agent开发——RAG（检索增强生成）">
 <meta property="og:type" content="article">
 <meta property="og:title" content="Agent开发——RAG">
-<meta property="og:url" content="http://example.com/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/index.html">
+<meta property="og:url" content="https://x-jzy.github.io/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/index.html">
 <meta property="og:site_name" content="桐谷鸣人&#39;s Blog">
 <meta property="og:description" content="Agent开发——RAG（检索增强生成）">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="http://example.com/imgs/26.3.10.Qdrant/wechat_2026-03-10_184515_377.png">
-<meta property="og:image" content="http://example.com/imgs/26.3.14.RAG/rag.webp">
-<meta property="og:image" content="http://example.com/imgs/26.3.14.RAG/chat_mes.png">
+<meta property="og:image" content="https://x-jzy.github.io/imgs/26.3.10.Qdrant/wechat_2026-03-10_184515_377.png">
+<meta property="og:image" content="https://x-jzy.github.io/imgs/26.3.14.RAG/rag.webp">
+<meta property="og:image" content="https://x-jzy.github.io/imgs/26.3.14.RAG/chat_mes.png">
 <meta property="article:published_time" content="2026-03-14T04:17:25.000Z">
 <meta property="article:modified_time" content="2026-10-08T02:42:47.780Z">
 <meta property="article:author" content="桐谷鸣人">
@@ -39,13 +39,13 @@
 <meta property="article:tag" content="RAG">
 <meta property="article:tag" content="记忆">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:image" content="http://example.com/imgs/26.3.10.Qdrant/wechat_2026-03-10_184515_377.png">
+<meta name="twitter:image" content="https://x-jzy.github.io/imgs/26.3.10.Qdrant/wechat_2026-03-10_184515_377.png">
 
 
-<link rel="canonical" href="http://example.com/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/">
+<link rel="canonical" href="https://x-jzy.github.io/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/">
 
 
-<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/","path":"2026/03/14/Agent开发——RAG/","title":"Agent开发——RAG"}</script>
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"https://x-jzy.github.io/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/","path":"2026/03/14/Agent开发——RAG/","title":"Agent开发——RAG"}</script>
 
 <script class="next-config" data-name="calendar" type="application/json">""</script>
 <title>Agent开发——RAG | 桐谷鸣人's Blog</title>
@@ -229,7 +229,7 @@
   
 
   <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
-    <link itemprop="mainEntityOfPage" href="http://example.com/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/">
+    <link itemprop="mainEntityOfPage" href="https://x-jzy.github.io/2026/03/14/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94RAG/">
 
     <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
       <meta itemprop="image" content="/images/avatar.jpg">
@@ -316,7 +316,7 @@
     <div class="post-body" itemprop="articleBody"><p>Agent开发——RAG（检索增强生成）</p>
 <span id="more"></span>
 
-<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文为<a target="_blank" rel="noopener" href="https://x-jzy.github.io/2026/03/10/Qdrant-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%AD%A6%E4%B9%A0/#more">Qdrant–向量数据库的学习</a>以及<a target="_blank" rel="noopener" href="https://x-jzy.github.io/2026/03/09/AI%E5%AF%B9%E8%AF%9D%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%AE%B0%E5%BF%86%E8%A7%A3%E5%86%B3%E2%80%94%E2%80%94%E5%8E%8B%E7%BC%A9-%E6%B5%93%E7%BC%A9%E8%AE%B0%E5%BF%86/#more">AI对话模型的记忆解决——压缩&#x2F;浓缩记忆</a>的后续</p>
+<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>本文为<a href="https://x-jzy.github.io/2026/03/10/Qdrant-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%AD%A6%E4%B9%A0/#more">Qdrant–向量数据库的学习</a>以及<a href="https://x-jzy.github.io/2026/03/09/AI%E5%AF%B9%E8%AF%9D%E6%A8%A1%E5%9E%8B%E7%9A%84%E8%AE%B0%E5%BF%86%E8%A7%A3%E5%86%B3%E2%80%94%E2%80%94%E5%8E%8B%E7%BC%A9-%E6%B5%93%E7%BC%A9%E8%AE%B0%E5%BF%86/#more">AI对话模型的记忆解决——压缩&#x2F;浓缩记忆</a>的后续</p>
 <p>要完成一个情感陪伴对话型的AI，记忆是至关重要的一环，Neuro-Sama的灵魂之一也是如此。<br>在此之前，我们尝试了使用记忆压缩的方法来解决记忆问题，但是显然上下文长度总是有限的，在保留关键信息的同时还要记住对话风格、记忆等等，很显然这容易记不住东西。<br>节省token换来模糊的记忆 <strong>or</strong> 全部写入上下文换来清晰的记忆（事实上全写入上下文反而会导致记忆混乱）？</p>
 <p>为此，有了RAG(检索增强生成)，即检索获取相关的知识并将其融入Prompt，让大模型能够参考相应的知识从而给出合理回答</p>
 <h2 id="原理"><a href="#原理" class="headerlink" title="原理"></a>原理</h2><h3 id="向量"><a href="#向量" class="headerlink" title="向量"></a>向量</h3><p>向量化是将各种数据（文本、图像、音频等）转换为高维数值向量，以便计算机处理和捕捉语义或特征关系的技术。<br>通过将各类数据向量化，数值化，才方便将其进行比较、类比、学习。</p>
@@ -324,10 +324,10 @@
 <p><img src="/../imgs/26.3.10.Qdrant/wechat_2026-03-10_184515_377.png" alt="img1"></p>
 <p>如上图将 “introduction of generative ai”进行了向量化，随后便可以将这一个句子与向量化了的其他句子或词语进行比较（余弦相似性、欧氏距离、曼哈顿距离等等），比较出二者的相似性，从而实现”人在脑中对比记忆片段”的效果。</p>
 <h3 id="检索"><a href="#检索" class="headerlink" title="检索"></a>检索</h3><p>将日常对话的信息向量化存储在向量数据库中，用户再次对话时输入input，将input向量化并与向量数据库中数据(的向量)进行相似度计算，获得最高相似度的k条信息喂给AI作为上下文。上述过程获得最高相似度的k条信息即为 <strong>检索</strong>。</p>
-<p>详细的数据库操作与原理参见，<a target="_blank" rel="noopener" href="https://x-jzy.github.io/2026/03/10/Qdrant-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%AD%A6%E4%B9%A0/#more">Qdrant–向量数据库的学习</a></p>
+<p>详细的数据库操作与原理参见，<a href="https://x-jzy.github.io/2026/03/10/Qdrant-%E5%90%91%E9%87%8F%E6%95%B0%E6%8D%AE%E5%BA%93%E7%9A%84%E5%AD%A6%E4%B9%A0/#more">Qdrant–向量数据库的学习</a></p>
 <h3 id="生成"><a href="#生成" class="headerlink" title="生成"></a>生成</h3><p>检索到了Top-k条最相关的内容之后，将这k条内容喂给AI作为知识&#x2F;记忆，即可融入对话中。</p>
 <p><img src="/../imgs/26.3.14.RAG/rag.webp" alt="img2"></p>
-<h2 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h2><p>何时需要检索向量数据库以RAG？<br>不必多说，自然是AI无法根据现有知识&#x2F;记忆回答用户问题时，那么自然想到使用Tool调用RAG<br>Tool的使用参见<a target="_blank" rel="noopener" href="https://x-jzy.github.io/2026/03/13/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94Tools%E4%BD%BF%E7%94%A8/#more">Agent开发——Tools使用</a></p>
+<h2 id="实现"><a href="#实现" class="headerlink" title="实现"></a>实现</h2><p>何时需要检索向量数据库以RAG？<br>不必多说，自然是AI无法根据现有知识&#x2F;记忆回答用户问题时，那么自然想到使用Tool调用RAG<br>Tool的使用参见<a href="https://x-jzy.github.io/2026/03/13/Agent%E5%BC%80%E5%8F%91%E2%80%94%E2%80%94Tools%E4%BD%BF%E7%94%A8/#more">Agent开发——Tools使用</a></p>
 <h3 id="记忆上传数据库"><a href="#记忆上传数据库" class="headerlink" title="记忆上传数据库"></a>记忆上传数据库</h3><p>格式为:”Master:”+input+” “+”AI:”+res</p>
 <figure class="highlight python"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br></pre></td><td class="code"><pre><span class="line"><span class="keyword">def</span> <span class="title function_">chat</span>(<span class="params"><span class="built_in">input</span>: <span class="built_in">str</span></span>):</span><br><span class="line">    res = agent.invoke(&#123;</span><br><span class="line">        <span class="string">&quot;messages&quot;</span>:make_new_messages(<span class="built_in">input</span>)</span><br><span class="line">    &#125;)</span><br><span class="line">    <span class="built_in">print</span>(res)</span><br><span class="line">    latest_message = res[<span class="string">&quot;messages&quot;</span>][-<span class="number">1</span>]</span><br><span class="line">    <span class="keyword">if</span> latest_message.content:</span><br><span class="line">        res=latest_message.content.strip()</span><br><span class="line"></span><br><span class="line">    messages.append(&#123;</span><br><span class="line">        <span class="string">&quot;role&quot;</span>: <span class="string">&quot;assistant&quot;</span>,</span><br><span class="line">        <span class="string">&quot;content&quot;</span>: res</span><br><span class="line">    &#125;)</span><br><span class="line"></span><br><span class="line">    <span class="built_in">print</span>(res)</span><br><span class="line">    get_tts_audio(res)</span><br><span class="line"></span><br><span class="line">    <span class="comment">#加入短期记忆</span></span><br><span class="line">    <span class="keyword">with</span> <span class="built_in">open</span>(<span class="string">&quot;memory.txt&quot;</span>,<span class="string">&quot;a+&quot;</span>,encoding=<span class="string">&#x27;utf-8&#x27;</span>) <span class="keyword">as</span> f:</span><br><span class="line">        f.write(time.strftime(<span class="string">&#x27;%Y-%m-%d %H:%M:%S&#x27;</span>, time.localtime())+<span class="string">&quot;\n&quot;</span>+<span class="string">&quot;master:&quot;</span>+<span class="built_in">input</span>+<span class="string">&quot;\n&quot;</span>) </span><br><span class="line">        f.write(time.strftime(<span class="string">&#x27;%Y-%m-%d %H:%M:%S&#x27;</span>, time.localtime())+<span class="string">&quot;\n&quot;</span>+<span class="string">&quot;AI:&quot;</span>+res+<span class="string">&quot;\n&quot;</span>+<span class="string">&quot;\n&quot;</span>) </span><br><span class="line"></span><br><span class="line">    hybrid_text = <span class="string">&quot;Master:&quot;</span>+<span class="built_in">input</span>+<span class="string">&quot; &quot;</span>+<span class="string">&quot;AI:&quot;</span>+res</span><br><span class="line"></span><br><span class="line">    <span class="comment">#加入数据库</span></span><br><span class="line">    rag.rag.store_chat(hybrid_text)</span><br><span class="line">    <span class="keyword">return</span> res</span><br></pre></td></tr></table></figure>
 
@@ -370,10 +370,10 @@
 
     <footer class="post-footer">
           <div class="post-tags">
-              <a href="/tags/Agent/" rel="tag"># Agent</a>
               <a href="/tags/AI/" rel="tag"># AI</a>
-              <a href="/tags/RAG/" rel="tag"># RAG</a>
               <a href="/tags/%E8%AE%B0%E5%BF%86/" rel="tag"># 记忆</a>
+              <a href="/tags/Agent/" rel="tag"># Agent</a>
+              <a href="/tags/RAG/" rel="tag"># RAG</a>
           </div>
 
         
