@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width">
+<meta name="theme-color" content="#222"><meta name="generator" content="Hexo 8.0.0">
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon.ico">
+  <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon.ico">
+  <link rel="mask-icon" href="/images/favicon.ico" color="#222">
+
+<link rel="stylesheet" href="/css/main.css">
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css" integrity="sha256-VHqXKFhhMxcpubYf9xiWdCiojEbY9NexQ4jh8AxbvcM=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/3.1.1/animate.min.css" integrity="sha256-PR7ttpcvz8qrF57fur/yAx1qXMFJeJFiA6pSzWi0OIE=" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/themes/blue/pace-theme-barber-shop.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pace/1.2.4/pace.min.js" integrity="sha256-gqd7YTjg/BtfqWSwsJOvndl0Bxc8gFImLEkXQT8+qj0=" crossorigin="anonymous" defer></script>
+
+<script class="next-config" data-name="main" type="application/json">{"hostname":"example.com","root":"/","images":"/images","scheme":"Gemini","darkmode":false,"version":"8.25.0","exturl":false,"sidebar":{"position":"left","width_expanded":390,"width_dual_column":340,"display":"post","padding":18,"offset":12},"hljswrap":true,"codeblock":{"theme":{"light":"foundation","dark":"foundation"},"prism":{"light":"prism","dark":"prism-dark"},"copy_button":{"enable":true,"style":null},"fold":{"enable":true,"height":500},"language":false},"bookmark":{"enable":false,"color":"#222","save":"auto"},"mediumzoom":false,"lazyload":false,"pangu":false,"comments":{"style":"tabs","active":"valine","storage":true,"lazyload":false,"nav":{"valine":{"order":-1}},"activeClass":"valine"},"stickytabs":false,"motion":{"enable":true,"async":false,"duration":200,"transition":{"menu_item":"fadeInDown","post_block":"fadeIn","post_header":"fadeInDown","post_body":"fadeInDown","coll_header":"fadeInLeft","sidebar":"fadeInUp"}},"i18n":{"placeholder":"搜索...","empty":"没有找到任何搜索结果：${query}","hits_time":"找到 ${hits} 个搜索结果（用时 ${time} 毫秒）","hits":"找到 ${hits} 个搜索结果"},"path":"/search.json","localsearch":{"enable":true,"trigger":"auto","top_n_per_article":1,"unescape":false,"preload":false}}</script><script src="/js/config.js" defer></script>
+
+    <meta name="description" content="使用sunshine+moonlight实现设备远程连接">
+<meta property="og:type" content="article">
+<meta property="og:title" content="sunshine+moonlight的使用">
+<meta property="og:url" content="http://example.com/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/index.html">
+<meta property="og:site_name" content="桐谷鸣人&#39;s Blog">
+<meta property="og:description" content="使用sunshine+moonlight实现设备远程连接">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/1.jpg">
+<meta property="og:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/2.png">
+<meta property="og:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/3.png">
+<meta property="og:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/4.jpg">
+<meta property="og:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/4.png">
+<meta property="article:published_time" content="2026-12-02T07:35:44.000Z">
+<meta property="article:modified_time" content="2026-12-08T03:22:45.301Z">
+<meta property="article:author" content="桐谷鸣人">
+<meta property="article:tag" content="服务器">
+<meta property="article:tag" content="远程连接">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="http://example.com/imgs/26.12.2.sunshine+moonlight/1.jpg">
+
+
+<link rel="canonical" href="http://example.com/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/">
+
+
+<script class="next-config" data-name="page" type="application/json">{"sidebar":"","isHome":false,"isPost":true,"lang":"zh-CN","comments":true,"permalink":"http://example.com/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/","path":"2026/12/02/sunshine-moonlight的使用/","title":"sunshine+moonlight的使用"}</script>
+
+<script class="next-config" data-name="calendar" type="application/json">""</script>
+<title>sunshine+moonlight的使用 | 桐谷鸣人's Blog</title>
+  
+
+
+
+
+
+
+
+
+  
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js" integrity="sha256-XL2inqUJaslATFnHdJOi9GfQ60on8Wx1C2H8DYiN1xY=" crossorigin="anonymous" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/next-theme-pjax/0.6.0/pjax.min.js" integrity="sha256-vxLn1tSKWD4dqbMRyv940UYw4sXgMtYcK6reefzZrao=" crossorigin="anonymous" defer></script>
+<script src="/js/utils.js" defer></script><script src="/js/motion.js" defer></script><script src="/js/sidebar.js" defer></script><script src="/js/next-boot.js" defer></script><script src="/js/pjax.js" defer></script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/hexo-generator-searchdb/1.5.0/search.js" integrity="sha256-xFC6PJ82SL9b3WkGjFavNiA9gm5z6UBxWPiu4CYjptg=" crossorigin="anonymous" defer></script>
+<script src="/js/third-party/search/local-search.js" defer></script>
+
+
+
+
+
+  <script src="/js/third-party/pace.js" defer></script>
+
+
+  
+
+
+
+
+  
+
+  <script class="next-config" data-name="enableMath" type="application/json">false</script><script class="next-config" data-name="mathjax" type="application/json">{"enable":true,"tags":"none","js":{"url":"https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-mml-chtml.js","integrity":"sha256-MASABpB4tYktI2Oitl4t+78w/lyA+D7b/s9GEP0JOGI="}}</script>
+<script src="/js/third-party/math/mathjax.js" defer></script>
+
+
+
+  <noscript>
+    <link rel="stylesheet" href="/css/noscript.css">
+  </noscript>
+</head>
+
+<body itemscope itemtype="http://schema.org/WebPage" class="use-motion">
+  <div class="headband"></div>
+
+  <main class="main">
+    <div class="column">
+      <header class="header" itemscope itemtype="http://schema.org/WPHeader"><div class="site-brand-container">
+  <div class="site-nav-toggle">
+    <div class="toggle" aria-label="切换导航栏" role="button">
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+        <span class="toggle-line"></span>
+    </div>
+  </div>
+
+  <div class="site-meta">
+
+    <a href="/" class="brand" rel="start">
+      <i class="logo-line"></i>
+      <p class="site-title">桐谷鸣人's Blog</p>
+      <i class="logo-line"></i>
+    </a>
+  </div>
+
+  <div class="site-nav-right">
+    <div class="toggle popup-trigger" aria-label="搜索" role="button">
+        <i class="fa fa-search fa-fw fa-lg"></i>
+    </div>
+  </div>
+</div>
+
+
+
+<nav class="site-nav">
+  <ul class="main-menu menu"><li class="menu-item menu-item-home"><a href="/" rel="section"><i class="fa fa-home fa-fw"></i>首页</a></li><li class="menu-item menu-item-学习"><a href="/categories/%E5%AD%A6%E4%B9%A0/" rel="section"><i class="fa fa-book fa-fw"></i>学习</a></li><li class="menu-item menu-item-生活"><a href="/categories/%E7%94%9F%E6%B4%BB/" rel="section"><i class="fa fa-coffee fa-fw"></i>生活</a></li><li class="menu-item menu-item-tags"><a href="/tags/" rel="section"><i class="fa fa-tags fa-fw"></i>标签</a></li><li class="menu-item menu-item-categories"><a href="/categories/" rel="section"><i class="fa fa-th fa-fw"></i>分类</a></li>
+      <li class="menu-item menu-item-search">
+        <a role="button" class="popup-trigger"><i class="fa fa-search fa-fw"></i>搜索
+        </a>
+      </li>
+  </ul>
+</nav>
+
+
+
+  <div class="search-pop-overlay">
+    <div class="popup search-popup">
+      <div class="search-header">
+        <span class="search-icon">
+          <i class="fa fa-search"></i>
+        </span>
+        <div class="search-input-container">
+          <input autocomplete="off" autocapitalize="off" maxlength="80"
+                placeholder="搜索..." spellcheck="false"
+                type="search" class="search-input">
+        </div>
+        <span class="popup-btn-close" role="button">
+          <i class="fa fa-times-circle"></i>
+        </span>
+      </div>
+      <div class="search-result-container">
+        <div class="search-result-icon">
+          <i class="fa fa-spinner fa-pulse fa-5x"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</header>
+        
+  
+  <aside class="sidebar">
+
+    <div class="sidebar-inner sidebar-nav-active sidebar-toc-active">
+      <ul class="sidebar-nav">
+        <li class="sidebar-nav-toc">
+          文章目录
+        </li>
+        <li class="sidebar-nav-overview">
+          站点概览
+        </li>
+      </ul>
+
+      <div class="sidebar-panel-container">
+        <!--noindex-->
+        <div class="post-toc-wrap sidebar-panel">
+            <div class="post-toc animated"><ol class="nav"><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%89%8D%E8%A8%80"><span class="nav-number">1.</span> <span class="nav-text">前言</span></a></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%B1%80%E5%9F%9F%E7%BD%91-%E6%A0%A1%E5%9B%AD%E7%BD%91%E4%BD%BF%E7%94%A8"><span class="nav-number">2.</span> <span class="nav-text">局域网&#x2F;校园网使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#sunshine%E2%80%94%E2%80%94%E6%9C%8D%E5%8A%A1%E7%AB%AF"><span class="nav-number">2.1.</span> <span class="nav-text">sunshine——服务端</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#moonlight"><span class="nav-number">2.2.</span> <span class="nav-text">moonlight</span></a><ol class="nav-child"><li class="nav-item nav-level-4"><a class="nav-link" href="#%E4%BD%BF%E7%94%A8%E6%8A%80%E5%B7%A7"><span class="nav-number">2.2.1.</span> <span class="nav-text">使用技巧</span></a></li></ol></li></ol></li><li class="nav-item nav-level-2"><a class="nav-link" href="#%E5%A4%96%E7%BD%91%E4%BD%BF%E7%94%A8"><span class="nav-number">3.</span> <span class="nav-text">外网使用</span></a><ol class="nav-child"><li class="nav-item nav-level-3"><a class="nav-link" href="#%E7%94%B5%E8%84%91%E7%AB%AF-%E8%A2%AB%E6%8E%A7%E5%88%B6"><span class="nav-number">3.1.</span> <span class="nav-text">电脑端&#x2F;被控制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E5%B9%B3%E6%9D%BF%E7%AB%AF-%E6%8E%A7%E5%88%B6"><span class="nav-number">3.2.</span> <span class="nav-text">平板端&#x2F;控制</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#%E9%AA%8C%E8%AF%81%E7%9B%B4%E8%BF%9E"><span class="nav-number">3.3.</span> <span class="nav-text">验证直连</span></a></li><li class="nav-item nav-level-3"><a class="nav-link" href="#Moonlight"><span class="nav-number">3.4.</span> <span class="nav-text">Moonlight</span></a></li></ol></li></ol></div>
+        </div>
+        <!--/noindex-->
+
+        <div class="site-overview-wrap sidebar-panel">
+          <div class="site-author animated" itemprop="author" itemscope itemtype="http://schema.org/Person">
+    <img class="site-author-image" itemprop="image" alt="桐谷鸣人"
+      src="/images/avatar.jpg">
+  <p class="site-author-name" itemprop="name">桐谷鸣人</p>
+  <div class="site-description" itemprop="description"></div>
+</div>
+<div class="site-state-wrap animated">
+  <nav class="site-state">
+      <div class="site-state-item site-state-posts">
+        <a href="/archives/">
+          <span class="site-state-item-count">30</span>
+          <span class="site-state-item-name">日志</span>
+        </a>
+      </div>
+      <div class="site-state-item site-state-categories">
+          <a href="/categories/">
+        <span class="site-state-item-count">12</span>
+        <span class="site-state-item-name">分类</span></a>
+      </div>
+      <div class="site-state-item site-state-tags">
+          <a href="/tags/">
+        <span class="site-state-item-count">18</span>
+        <span class="site-state-item-name">标签</span></a>
+      </div>
+  </nav>
+</div>
+
+        </div>
+      </div>
+
+      <iframe frameborder="no" border="0" marginwidth="0" marginheight="0" width=340 height=450 src="//music.163.com/outchain/player?type=0&id=13479111559&auto=1&height=430"></iframe>
+    </div>
+
+    
+  </aside>
+
+
+    </div>
+
+    <div class="main-inner post posts-expand">
+
+
+  
+
+
+<div class="post-block">
+  
+  
+
+  <article itemscope itemtype="http://schema.org/Article" class="post-content" lang="zh-CN">
+    <link itemprop="mainEntityOfPage" href="http://example.com/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/">
+
+    <span hidden itemprop="author" itemscope itemtype="http://schema.org/Person">
+      <meta itemprop="image" content="/images/avatar.jpg">
+      <meta itemprop="name" content="桐谷鸣人">
+    </span>
+
+    <span hidden itemprop="publisher" itemscope itemtype="http://schema.org/Organization">
+      <meta itemprop="name" content="桐谷鸣人's Blog">
+      <meta itemprop="description" content="">
+    </span>
+
+    <span hidden itemprop="post" itemscope itemtype="http://schema.org/CreativeWork">
+      <meta itemprop="name" content="sunshine+moonlight的使用 | 桐谷鸣人's Blog">
+      <meta itemprop="description" content="">
+    </span>
+      <header class="post-header">
+        <h1 class="post-title" itemprop="name headline">
+          sunshine+moonlight的使用
+        </h1>
+
+        <div class="post-meta-container">
+          <div class="post-meta">
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar"></i>
+      </span>
+      <span class="post-meta-item-text">发表于</span>
+
+      <time title="创建时间：2026-12-02 15:35:44" itemprop="dateCreated datePublished" datetime="2026-12-02T15:35:44+08:00">2026-12-02</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-calendar-check"></i>
+      </span>
+      <span class="post-meta-item-text">更新于</span>
+      <time title="修改时间：2026-12-08 11:22:45" itemprop="dateModified" datetime="2026-12-08T11:22:45+08:00">2026-12-08</time>
+    </span>
+    <span class="post-meta-item">
+      <span class="post-meta-item-icon">
+        <i class="far fa-folder"></i>
+      </span>
+      <span class="post-meta-item-text">分类于</span>
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E5%AD%A6%E4%B9%A0/" itemprop="url" rel="index"><span itemprop="name">学习</span></a>
+        </span>
+          ，
+        <span itemprop="about" itemscope itemtype="http://schema.org/Thing">
+          <a href="/categories/%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" itemprop="url" rel="index"><span itemprop="name">远程连接</span></a>
+        </span>
+    </span>
+
+  
+    <span id="/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/" class="post-meta-item leancloud_visitors" data-flag-title="sunshine+moonlight的使用" title="阅读次数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-eye"></i>
+      </span>
+      <span class="post-meta-item-text">阅读次数：</span>
+      <span class="leancloud-visitors-count"></span>
+    </span>
+  
+    <span class="post-meta-break"></span>
+    <span class="post-meta-item" title="本文字数">
+      <span class="post-meta-item-icon">
+        <i class="far fa-file-word"></i>
+      </span>
+      <span class="post-meta-item-text">本文字数：</span>
+      <span>1.9k</span>
+    </span>
+    <span class="post-meta-item" title="阅读时长">
+      <span class="post-meta-item-icon">
+        <i class="far fa-clock"></i>
+      </span>
+      <span class="post-meta-item-text">阅读时长 &asymp;</span>
+      <span>5 分钟</span>
+    </span>
+</div>
+
+        </div>
+      </header>
+
+    
+    
+    
+    <div class="post-body" itemprop="articleBody"><p>使用sunshine+moonlight实现设备远程连接</p>
+<span id="more"></span>
+
+<h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>2026年12月1日中午12点，使用着网易UU远程（原GameViewer）的我正在教室使用平板电脑+蓝牙键鼠实现远程操控放在宿舍的电脑。然而，此时，那一天还是来了——网易对免费运营了已久的网易UU远程最终下了商业化的毒手，免费版在使用过程中收到弹窗：</p>
+<p><img src="/../imgs/26.12.2.sunshine+moonlight/1.jpg" alt="img1"></p>
+<p>在网易UU远程此前发布的商业化公告中，明确vip用户的相比免费用户的主要权益是分辨率、帧数等，并没有去说明使用键鼠外设也是vip权益。在当时我还不知道不能用键鼠，还对施舍的免费的1080p&#x2F;30fps抱有幻想，然而当弹出无法使用键鼠的vip弹窗后。。。。。。</p>
+<p>你永远可以相信网易的研发能力，但是永远不要对这帮985贱畜的运营&#x2F;策划抱有期待。</p>
+<h2 id="局域网-校园网使用"><a href="#局域网-校园网使用" class="headerlink" title="局域网&#x2F;校园网使用"></a>局域网&#x2F;校园网使用</h2><p>是啊，可惜我是学计算机的，最不嫌麻烦的就是折腾，不然还真让你赚上钱了。</p>
+<h3 id="sunshine——服务端"><a href="#sunshine——服务端" class="headerlink" title="sunshine——服务端"></a>sunshine——服务端</h3><p><a target="_blank" rel="noopener" href="https://github.com/SunshineStream/Sunshine/releases">sunshine github链接</a></p>
+<p>我这边下载的是Sunshine-Windows-AMD64-installer.msi，一键安装完成就完事喽！</p>
+<p>安装完成后你的电脑右下角任务栏有了这么个东西，右键单击 <strong>Open Sunshine</strong></p>
+<p><img src="/../imgs/26.12.2.sunshine+moonlight/2.png" alt="img2"></p>
+<p>你就能看到如下的页面：</p>
+<p><img src="/../imgs/26.12.2.sunshine+moonlight/3.png" alt="img3"></p>
+<p>首次打开需要注册账号密码，当然，这是离线在你本机的服务，不用担心有人滥用</p>
+<p>至此，如果使用局域网&#x2F;校园网进行连接，服务端——也就是你的被操控端，的部署就完成了。</p>
+<p>注意，sunshine的开机自启动似乎是默认打开的话，如果没打开或者想关闭，windows搜索服务查找sunshine service右键切换即可。</p>
+<h3 id="moonlight"><a href="#moonlight" class="headerlink" title="moonlight"></a>moonlight</h3><p>需要安装在需要去进行操控的设备，在我这也就是我的平板电脑~</p>
+<p>以安卓为例 ，苹果的操作应该差不多（甚至appstore能直接下），<del>鸿蒙用户应该可以自适应一下</del></p>
+<p><a target="_blank" rel="noopener" href="https://github.com/moonlight-stream/moonlight-android/releases">moonlight安卓github链接</a></p>
+<p>下载安装包并完成安装（apk.1改一下文件名就是apk了）</p>
+<p>随后进入moonlight页面，右上角输入自己的 <strong>无线局域网适配器 WLAN 的 ipv4地址</strong>（cmd输入ipconfig） 就能看到自己的电脑了</p>
+<p><img src="/../imgs/26.12.2.sunshine+moonlight/4.jpg" alt="img4"></p>
+<p>点击进行串流，在sunshine端输入对应pin码进行验证配对即可连接。</p>
+<h4 id="使用技巧"><a href="#使用技巧" class="headerlink" title="使用技巧"></a>使用技巧</h4><p>设置中可以按需求调整分辨率&#x2F;帧率&#x2F;码率，因为我是办公使用，因此分辨率保持和被控端一样，其他的为了稳定选低即可（根据自身网络情况量力而行）。</p>
+<p>此外在使用时你会遇到的最严重的问题应该是 <strong>鼠标极其不跟手</strong> , 快捷键 ctrl+shift+alt+c即可打开你设备的自带光标（同时ctrl+shift+alt+n关闭windows的光标），也就是说此时的鼠标操作是平板电脑原始信号发出的，而不是在平板电脑拖着有延迟的鼠标进行操作。</p>
+<p>此外，如果需要更加客制化的体验，也可以选择使用moonlight基地版，相较于原版更接近UU远程的使用体验。</p>
+<h2 id="外网使用"><a href="#外网使用" class="headerlink" title="外网使用"></a>外网使用</h2><p>外网下 Moonlight 的 mDNS 自动发现失效，必须手动连接。<br>常见方案：端口映射（要公网 IP，校园网&#x2F;CGNAT 不可行）、ZeroTier&#x2F;Tailscale（虚拟局域网，P2P 直连）、自建中继（一定能连但耗流量）。</p>
+<p>我这里选的是 Tailscale：免费、同账号即用，打洞成功就是直连。</p>
+<h3 id="电脑端-被控制"><a href="#电脑端-被控制" class="headerlink" title="电脑端&#x2F;被控制"></a>电脑端&#x2F;被控制</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">winget install <span class="literal">-e</span> <span class="literal">--id</span> Tailscale.Tailscale</span><br></pre></td></tr></table></figure>
+
+<p>登录（建议 Microsoft&#x2F;GitHub），托盘右键勾选 <strong>Run unattended</strong>，查 IP：</p>
+<figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="string">&quot;C:\Program Files\Tailscale\tailscale.exe&quot;</span> ip <span class="literal">-4</span></span><br></pre></td></tr></table></figure>
+
+<p>记下 <code>100.x.x.x</code>。</p>
+<h3 id="平板端-控制"><a href="#平板端-控制" class="headerlink" title="平板端&#x2F;控制"></a>平板端&#x2F;控制</h3><p>安装 Tailscale（应用商店或 <a target="_blank" rel="noopener" href="https://github.com/tailscale/tailscale-android/releases">GitHub APK</a>），登录同一账号，开启连接。</p>
+<p><img src="/../imgs/26.12.2.sunshine+moonlight/4.png" alt="img5"></p>
+<p>随后应该能在两端都看到彼此的ip</p>
+<h3 id="验证直连"><a href="#验证直连" class="headerlink" title="验证直连"></a>验证直连</h3><figure class="highlight powershell"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><span class="line">&amp; <span class="string">&quot;C:\Program Files\Tailscale\tailscale.exe&quot;</span> ping 平板设备名</span><br></pre></td></tr></table></figure>
+
+<p><code>via 192.168.x.x:端口</code> 或 <code>via [IPv6]:端口</code> 是直连；<code>via DERP(...)</code> 是中继。</p>
+<h3 id="Moonlight"><a href="#Moonlight" class="headerlink" title="Moonlight"></a>Moonlight</h3><p>在电脑打开vpn服务，控制端（平板）通过tailscale客户端连接vpn服务，回到moonlight</p>
+<p>外网下 Add PC，填电脑的 <code>100.x</code> 地址。首次配对显示 4 位 PIN，在 Sunshine 管理页输入即可。</p>
+<p>就这么简单就连接上了！</p>
+<p>现在的数据没有经过 Tailscale 的中继，是平板和电脑之间的 P2P 直连，Tailscale 只免费提供了“介绍人”服务：登录、交换公钥和双方地址。Tailscale 确实也免费提供 DERP 中继，但那是共享、限速的兜底通道。</p>
+
+    </div>
+
+    
+    
+    
+
+    <footer class="post-footer">
+          <div class="post-tags">
+              <a href="/tags/%E6%9C%8D%E5%8A%A1%E5%99%A8/" rel="tag"># 服务器</a>
+              <a href="/tags/%E8%BF%9C%E7%A8%8B%E8%BF%9E%E6%8E%A5/" rel="tag"># 远程连接</a>
+          </div>
+
+        
+
+          <div class="post-nav">
+            <div class="post-nav-item">
+                <a href="/2026/09/22/%E4%BF%9D%E7%A0%94%E5%9B%9E%E5%BF%86%E5%BD%95/" rel="prev" title="保研回忆录">
+                  <i class="fa fa-angle-left"></i> 保研回忆录
+                </a>
+            </div>
+            <div class="post-nav-item">
+            </div>
+          </div>
+    </footer>
+  </article>
+</div>
+
+
+
+
+
+
+    <div class="comments" id="valine-comments"></div>
+</div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+
+  <div class="copyright">
+    &copy; 
+    <span itemprop="copyrightYear">2026</span>
+    <span class="with-love">
+      <i class="fa fa-heart"></i>
+    </span>
+    <span class="author" itemprop="copyrightHolder">桐谷鸣人</span>
+  </div>
+  <div>
+	<span id="timeDate">载入天数...</span><span id="times">载入时分秒...</span>
+	<script>
+		var now = new Date();
+		function createtime() {
+			var grt= new Date("10/7/2025 23:00:00");
+			now.setTime(now.getTime()+250);
+			days = (now - grt ) / 1000 / 60 / 60 / 24; dnum = Math.floor(days);
+			hours = (now - grt ) / 1000 / 60 / 60 - (24 * dnum); hnum = Math.floor(hours);
+			if(String(hnum).length ==1 ){hnum = "0" + hnum;} minutes = (now - grt ) / 1000 /60 - (24 * 60 * dnum) - (60 * hnum);
+			mnum = Math.floor(minutes); if(String(mnum).length ==1 ){mnum = "0" + mnum;}
+			seconds = (now - grt ) / 1000 - (24 * 60 * 60 * dnum) - (60 * 60 * hnum) - (60 * mnum);
+			snum = Math.round(seconds); if(String(snum).length ==1 ){snum = "0" + snum;}
+			document.getElementById("timeDate").innerHTML = "本站已持续运行 "+dnum+" 天 ";
+			document.getElementById("times").innerHTML = hnum + " 小时 " + mnum + " 分 " + snum + " 秒";
+		}
+	setInterval("createtime()",250);
+	</script>
+</div>
+<div class="wordcount">
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-chart-line"></i>
+    </span>
+    <span title="站点总字数">151k</span>
+  </span>
+  <span class="post-meta-item">
+    <span class="post-meta-item-icon">
+      <i class="fa fa-coffee"></i>
+    </span>
+    <span title="站点阅读时长">6:17</span>
+  </span>
+</div>
+  <div class="powered-by">由 <a href="https://hexo.io/" rel="noopener" target="_blank">Hexo</a> & <a href="https://theme-next.js.org/" rel="noopener" target="_blank">NexT.Gemini</a> 强力驱动
+  </div>
+
+
+
+    </div>
+  </footer>
+
+  
+  <div class="toggle sidebar-toggle" role="button">
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+    <span class="toggle-line"></span>
+  </div>
+  <div class="sidebar-dimmer"></div>
+  <div class="back-to-top" role="button" aria-label="返回顶部">
+    <i class="fa fa-arrow-up fa-lg"></i>
+    <span>0%</span>
+  </div>
+  <div class="reading-progress-bar"></div>
+
+<noscript>
+  <div class="noscript-warning">Theme NexT works best with JavaScript enabled</div>
+</noscript>
+<script class="next-config" data-name="valine" type="application/json">{"enable":true,"appId":"bspA2CXIuamDKOp2Ie9gcxvW-gzGzoHsz","appKey":"CMwWJMCxLRQgWWBb9oFgM7pS","serverURLs":"https://bspa2cxi.lc-cn-n1-shared.com","placeholder":"ヾﾉ≧∀≦)o来啊，快活啊!","avatar":"mm","meta":["nick","mail","link"],"pageSize":10,"lang":null,"visitor":true,"comment_count":true,"recordIP":false,"enableQQ":false,"requiredFields":[],"libUrl":"https://cdnjs.cloudflare.com/ajax/libs/valine/1.5.3/Valine.min.js","el":"#valine-comments","path":"/2026/12/02/sunshine-moonlight%E7%9A%84%E4%BD%BF%E7%94%A8/"}</script>
+<script>
+document.addEventListener('page:loaded', () => {
+  NexT.utils.loadComments(CONFIG.valine.el)
+    .then(() => NexT.utils.getScript(
+      CONFIG.valine.libUrl,
+      { condition: window.Valine }
+    ))
+    .then(() => {
+      new Valine(CONFIG.valine);
+    });
+});
+</script>
+
+<script src="/live2dw/lib/L2Dwidget.min.js?094cbace49a39548bed64abff5988b05"></script><script>L2Dwidget.init({"pluginRootPath":"live2dw/","pluginJsPath":"lib/","pluginModelPath":"../live2d_models/suomi/","tagMode":false,"log":false,"model":{"jsonPath":"/live2d_models/suomi/suomi.model.json"},"display":{"position":"right","width":400,"height":800},"mobile":{"show":false}});</script></body>
+</html>
